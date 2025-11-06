@@ -1,0 +1,22 @@
+import hashlib
+import time
+
+class Event:
+def **init**(self, index, previous_id, timestamp, message, event_id):
+self.index = index
+self.previous_id = previous_id
+self.timestamp = timestamp
+self.message = message
+self.event_id = event_id
+
+def calculate_event_id(index, previous_id, timestamp, message):
+value = f"{index}{previous_id}{timestamp}{message}"
+return hashlib.sha256(value.encode("utf-8")).hexdigest()
+
+def create_first_event():
+return Event(0, "0", time.time(), "System Start", calculate_event_id(0, "0", time.time(), "System Start"))
+
+# Пример
+
+event = create_first_event()
+print(f"ID события: {event.event_id}")
